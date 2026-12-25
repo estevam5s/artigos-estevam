@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { IoSunny, IoMoon } from 'react-icons/io5/index.js'
+import { IoSunny, IoMoon } from 'react-icons/io5'
 
 const themes = ['light', 'dark']
 
@@ -47,7 +47,7 @@ export default function ThemeToggle() {
               checked ? 'bg-white text-black' : ''
             } cursor-pointer rounded-3xl p-2`}
             onClick={toggleTheme}
-            aria-label="Toggle theme"
+            aria-label="Trocar tema"
           >
             {t === 'light' ? <IoSunny /> : <IoMoon />}
           </button>

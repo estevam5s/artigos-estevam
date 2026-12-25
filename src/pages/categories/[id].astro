@@ -1,23 +1,11 @@
 ---
 import CategoryPosts from '../../layouts/CategoryPosts.astro'
+import { categorias, paginas } from '../../lib/paginas'
 
-export async function getStaticPaths() {
-  const allPosts = await Astro.glob('../posts/*.md')
-  const allTags = new Set<string>()
-  allPosts.map(post => {
-    post.frontmatter.tags &&
-      post.frontmatter.tags.map((tag: string) => allTags.add(tag))
-  })
-
-  return Array.from(allTags).map(tag => {
-    return {
-      params: { id: tag.toLowerCase() },
-      props: { name: tag }
-    }
-  })
-}
-
-const { name } = Astro.props
+const todas = await paginas()
+const atual = categorias(todas).find(c => c.slug === Astro.params.id || c.nome.toLowerCase() === Astro.params.id)
+if (!atual) return Astro.rewrite('/404')
+const posts = todas.filter(p => p.tags.some(t => t.toLowerCase() === atual.nome.toLowerCase()))
 ---
 
-<CategoryPosts category={name} />
+<CategoryPosts category={atual.nome} posts={posts} />

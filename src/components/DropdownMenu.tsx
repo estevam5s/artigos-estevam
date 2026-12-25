@@ -1,10 +1,10 @@
 import { Menu, Transition } from '@headlessui/react'
 import React, { Fragment } from 'react'
-import { IoMenu } from 'react-icons/io5/index.js'
+import { IoMenu } from 'react-icons/io5'
 import DropdownMenuItem from './DropdownMenuItem'
 
 interface Props {
-  tags: string[]
+  tags: { slug: string; nome: string }[]
 }
 
 export default function DropdownMenu({ tags }: Props) {
@@ -36,10 +36,10 @@ export default function DropdownMenu({ tags }: Props) {
             {tags.map(tag => {
               return (
                 <DropdownMenuItem
-                  key={tag}
-                  href={`/categories/${tag.toLowerCase()}`}
+                  key={tag.slug}
+                  href={`/categories/${tag.slug}`}
                 >
-                  {tag}
+                  {tag.nome}
                 </DropdownMenuItem>
               )
             })}

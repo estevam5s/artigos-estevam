@@ -1,5 +1,4 @@
 ---
-import { Image } from '@astrojs/image/components'
 import BaseHead from '../components/BaseHead.astro'
 import Body from '../components/Body.astro'
 import Breadcrumb from '../components/Breadcrumb.astro'
@@ -7,25 +6,20 @@ import Content from '../components/Content.astro'
 import Footer from '../components/Footer.astro'
 import Header from '../components/Header.astro'
 import Masthead from '../components/Masthead.astro'
+import Lista from '../components/Lista.astro'
+import type { Pagina } from '../lib/paginas'
 import { SITE_DESCRIPTION, SITE_TITLE } from '../config'
 
 export interface Props {
   category: string
+  posts: Pagina[]
 }
 
-const { category } = Astro.props
-
-const posts = (await Astro.glob('../pages/posts/*.md'))
-  .sort(
-    (a, b) =>
-      new Date(b.frontmatter.createdAt).valueOf() -
-      new Date(a.frontmatter.createdAt).valueOf()
-  )
-  .filter(item => item.frontmatter.tags.includes(category))
+const { category, posts } = Astro.props
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <BaseHead title={category + ` / ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
   </head>
@@ -36,27 +30,7 @@ const posts = (await Astro.glob('../pages/posts/*.md'))
       <Content>
         <Breadcrumb>{category}</Breadcrumb>
         <section>
-          <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {
-              posts.map(post => (
-                <li class="text-center mb-4">
-                  <a href={post.url}>
-                    <Image
-                      class="border border-slate-300 dark:border-zinc-700 rounded-xl"
-                      src={post.frontmatter.heroImage as string}
-                      width={720 * 2}
-                      aspectRatio={2.0}
-                      alt="Thumbnail"
-                    />
-                    <div class="mt-3 text-xl font-bold">
-                      {post.frontmatter.title}
-                    </div>
-                    <div>{post.frontmatter.description}</div>
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
+          <Lista paginas={posts} />
         </section>
       </Content>
     </main>

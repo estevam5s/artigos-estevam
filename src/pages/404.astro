@@ -5,12 +5,12 @@ import Footer from '../components/Footer.astro'
 import { SITE_TITLE, SITE_DESCRIPTION, HOMEPAGE_URL } from '../config'
 import Body from '../components/Body.astro'
 import Content from '../components/Content.astro'
-import { IoArrowForward, IoChevronForward } from 'react-icons/io5/index.js'
+import { IoArrowForward, IoChevronForward } from 'react-icons/io5'
 import Masthead from '../components/Masthead.astro'
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
   </head>
@@ -21,13 +21,13 @@ import Masthead from '../components/Masthead.astro'
       <Content>
         <section>
           <h1 class="text-3xl text-center font-mplus mt-12 mb-8">
-            Oops, not found
+            Página não encontrada
           </h1>
           <div class="text-center py-4">
             <a
               class="inline-flex items-center gap-1 underline underline-offset-2 decoration-orange-500"
               href="/"
-              >Go to Index <IoChevronForward />
+              >Voltar ao início <IoChevronForward />
             </a>
           </div>
         </section>

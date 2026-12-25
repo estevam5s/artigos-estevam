@@ -1,70 +1,28 @@
-# Takuya's curated list of the tech
-A curated list of the tech I use, built with Astro and Tailwind CSS
+# Artigos de Estevam Souza
 
-https://uses.craftz.dog/
+https://artigos-estevam.vercel.app
 
-## Tutorial
-Watch how I built this website on YouTube:
+Astro, React, Tailwind. Artigos gerenciados em https://www.estevamsouza.com.br/admin/artigos.
 
-[![tutorial thumbnail](./docs/tutorial-thumb.jpg)](https://youtu.be/3_JE76PKBWE)
+## De onde vem o conteúdo
 
-<https://youtu.be/3_JE76PKBWE>
+O site lê o MCP público `https://www.estevamsouza.com.br/api/mcp/publico` (só leitura, só o que está publicado), pelas ferramentas: paginas.
+O que muda no painel aparece aqui em até um minuto. Se o painel sair do ar, o site usa a última cópia que leu ou `src/lib/reserva.json`.
+`/api/estado` diz de onde veio a última leitura (`mcp`, `copia` ou `reserva`) e alimenta a tela Sites ligados do painel.
 
-## Stack
-- [Astro](https://astro.build/) - Static Website Framework
-- [Tailwind CSS](https://tailwindui.com/) - CSS Framework
-- [React](https://reactjs.org/) - Component-based UI framework for JS
-- [Headless UI](https://headlessui.com/) - Unstyled interactive components
-- [React Icons](https://react-icons.github.io/react-icons/) - Icon set
-- [Inkdrop](https://www.inkdrop.app/) - Markdown note-taking app, for writing the blog content (optional)
+O conteúdo que ficava nos arquivos está guardado em `conteudo-antigo/`. Ele não entra no site.
 
-## Project Structure
-Inside of your Astro project, you'll see the following folders and files:
+## Comandos
 
-```
-PROJECT_ROOT
-├── public              # static assets
-│   └── posts           # images of posts
-├── src
-│   ├── components      # Astro & React components
-│   │   └── icons
-│   ├── layouts         # page layouts
-│   ├── pages           # page files
-│   │   ├── categories  # category pages
-│   │   └── posts       # .md files
-│   └── styles          # global stylesheets
-└── tools               # Inkdrop integration
+```bash
+npm install
+npm run dev
+npm run reserva   # atualiza a cópia de reserva antes de publicar
+../publicar-vercel.sh artigos
 ```
 
-## How to import notes from your Inkdrop local server
-First, please check out the [live-export](https://github.com/inkdropapp/inkdrop-live-export) documentation.
+`PAINEL_MCP` troca o endereço do painel, para testar localmente.
 
-Create `.env` file as following:
+## Créditos
 
-```
-DEBUG='inkdrop:export:info,inkdrop:export:error'
-INKDROP_USERNAME='***'
-INKDROP_PASSWORD='***'
-INKDROP_PORT=***
-INKDROP_BOOKID='***'
-```
-
-Then, run the following command:
-
-```sh
-npm run live-import
-```
-
-## License
-MIT License.
-
-You can create your own homepage for free without notifying me by forking this project under the following conditions:
-
-- Delete my blog content and assets
-- Add a link to [my homepage](https://www.craftz.dog/)
-
----
-
-Looking for a Markdown note-taking app? Check out my app called Inkdrop:
-
-[![Inkdrop](https://github.com/craftzdog/dotfiles-public/raw/master/images/inkdrop.png)](https://www.inkdrop.app/)
+Desenho a partir do site de [Takuya Matsuyama](https://www.craftz.dog/) (licença no arquivo LICENSE).

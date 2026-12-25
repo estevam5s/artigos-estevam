@@ -4,3 +4,4 @@
 export const SITE_TITLE = 'Artigos | Estevam Souza'
 export const SITE_DESCRIPTION = 'Uma lista com curadoria da tecnologia que eu uso'
 export const HOMEPAGE_URL = 'https://estevamsouza.com.br'
+export const SITE_ID = 'artigos'

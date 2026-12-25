@@ -1,7 +1,3 @@
----
-import { Image } from '@astrojs/image/components'
----
-
 <section>
   <h2
     class="font-mplus font-bold text-xl my-4 underline underline-offset-4 decoration-zinc-400 dark:decoration-zinc-700 decoration-4"
@@ -11,14 +7,13 @@ import { Image } from '@astrojs/image/components'
   <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <li class="text-center mb-4">
       <a href="https://nextjs.org/">
-        <Image
-          class="border border-slate-300 dark:border-zinc-700 rounded-xl"
+        <img
+          class="border border-slate-300 dark:border-zinc-700 rounded-xl w-full aspect-[2/1] object-cover"
           src="/next.png"
-          width={720 * 2}
-          aspectRatio={2.0}
-          alt="Inkdrop banner"
+          loading="lazy"
+          alt=""
         />
-        <div class="mt-3 text-xl">Nextjs</div>
+        <div class="mt-3 text-xl">Next.js</div>
         <div class="opacity-70">
           É um framework que podemos utilizar para a criação de sites simples ou
           até mesmo para criarmos back-end de aplicações.
@@ -27,17 +22,16 @@ import { Image } from '@astrojs/image/components'
     </li>
     <li class="text-center mb-4">
       <a href="https://astro.build/">
-        <Image
-          class="border border-slate-300 dark:border-zinc-700 rounded-xl"
+        <img
+          class="border border-slate-300 dark:border-zinc-700 rounded-xl w-full aspect-[2/1] object-cover"
           src="/astrojs.jpg"
-          width={720 * 2}
-          aspectRatio={2.0}
-          alt="AstroJS banner"
+          loading="lazy"
+          alt=""
         />
 
         <div class="mt-3 text-xl">Astro</div>
         <div class="opacity-70">
-          Framework for building fast static websites
+          Framework para sites rápidos, que montam a página no servidor.
         </div>
       </a>
     </li>

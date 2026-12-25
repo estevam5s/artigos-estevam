@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro'
 import Body from '../components/Body.astro'
 import Content from '../components/Content.astro'
 import { SITE_TITLE } from '../config'
+import { slugDe } from '../lib/markdown.mjs'
 
 export interface Props {
   content: {
@@ -18,12 +19,12 @@ export interface Props {
 }
 
 const {
-  content: { title, description, heroImage }
+  content: { title, description, heroImage, createdAt, tags }
 } = Astro.props
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <BaseHead title={title + ` / ${SITE_TITLE}`} description={description} image={heroImage} />
   </head>
@@ -36,9 +37,7 @@ const {
           {
             heroImage && (
               <img
-                class="border border-slate-300 dark:border-zinc-700 rounded-xl"
-                width={720}
-                height={360}
+                class="border border-slate-300 dark:border-zinc-700 rounded-xl w-full h-auto"
                 src={heroImage}
                 alt=""
               />
@@ -47,11 +46,12 @@ const {
         </div>
         <h1 class="text-3xl my-1 font-mplus">{title}</h1>
         <div>{description}</div>
+        <div class="mt-2 flex flex-wrap gap-x-3 text-sm opacity-70">
+          {createdAt && <time datetime={createdAt}>{createdAt.split('-').reverse().join('/')}</time>}
+          {tags.map(t => <a class="underline underline-offset-2" href={`/categories/${slugDe(t)}`}>{t}</a>)}
+        </div>
         <hr class="border-top border-zinc-400 my-4" />
         <slot />
-        <span
-          class="underline underline-offset-2 hover:text-orange-500 decoration-orange-500 text-2xl list-disc"
-        ></span>
       </Content>
     </main>
     <Footer />

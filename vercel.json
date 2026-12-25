@@ -1,7 +1,3 @@
 {
-  "github": {
-    "silent": true
-  },
-  "cleanUrls": true,
-  "installCommand": "npm install --legacy-peer-deps"
+  "installCommand": "npm install --legacy-peer-deps --no-audit --no-fund"
 }
