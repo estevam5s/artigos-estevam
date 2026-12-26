@@ -2,37 +2,22 @@
 import BaseHead from '../components/BaseHead.astro'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
-import { SITE_TITLE, SITE_DESCRIPTION, HOMEPAGE_URL } from '../config'
 import Body from '../components/Body.astro'
-import Content from '../components/Content.astro'
-import { IoArrowForward, IoChevronForward } from 'react-icons/io5'
-import Masthead from '../components/Masthead.astro'
+import { SITE_TITLE } from '../config'
+import miolo from '../lib/nao-encontrada.html?raw'
 ---
 
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
-    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+    <BaseHead title={`Página não encontrada / ${SITE_TITLE}`} description="O endereço pode ter mudado ou ter sido digitado com erro." />
+    <meta name="robots" content="noindex,follow" />
+    <link rel="stylesheet" href="/legal/legal.css" />
   </head>
   <Body>
     <Header title={SITE_TITLE} />
-    <main class="pt-[56px]">
-      <Masthead />
-      <Content>
-        <section>
-          <h1 class="text-3xl text-center font-mplus mt-12 mb-8">
-            Página não encontrada
-          </h1>
-          <div class="text-center py-4">
-            <a
-              class="inline-flex items-center gap-1 underline underline-offset-2 decoration-orange-500"
-              href="/"
-              >Voltar ao início <IoChevronForward />
-            </a>
-          </div>
-        </section>
-      </Content>
-    </main>
+    <main class="pt-[56px]" set:html={miolo} />
     <Footer />
+    <script is:inline src="/legal/legal.js" defer></script>
   </Body>
 </html>

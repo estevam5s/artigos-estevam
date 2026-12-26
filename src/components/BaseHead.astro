@@ -23,7 +23,13 @@ const { title, description, image = '/cover.jpg' } = Astro.props
 <meta name="title" content={title} />
 <meta name="description" content={description} />
 
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "WebSite", "name": "Artigos de Estevam Souza", "url": "https://artigos-estevam.vercel.app", "description": "Equipamentos e ferramentas que Estevam Souza usa, com opinião.", "inLanguage": "pt-BR", "author": {"@type": "Person", "name": "Estevam Souza", "url": "https://www.estevamsouza.com.br"}})} />
+
 <!-- Open Graph / Facebook -->
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content="Artigos de Estevam Souza" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
