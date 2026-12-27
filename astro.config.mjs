@@ -8,4 +8,6 @@ export default defineConfig({
   output: 'server',
   adapter: vercel(),
   integrations: [react()],
+  // Embutidos na montagem: soltos, a função da Vercel responde 500 (o sanitize-html chama um pacote que só existe como módulo).
+  vite: { ssr: { noExternal: ['sanitize-html', 'escape-string-regexp', 'htmlparser2', 'domelementtype', 'domhandler', 'domutils', 'dom-serializer', 'entities', 'is-plain-object', 'launder', 'dayjs', 'postcss', 'nanoid', 'picocolors', 'source-map-js'] } },
 })
